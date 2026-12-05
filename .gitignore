@@ -7,3 +7,9 @@ out/
 *.pcapng
 *.o
 .metadata/
+BgpOspfVideo
+Makefile
+.cproject
+.project
+.oppbuildspec
+.settings/
