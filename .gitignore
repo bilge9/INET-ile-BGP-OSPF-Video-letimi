@@ -1,0 +1,9 @@
+results/
+out/
+*.vec
+*.sca
+*.vci
+*.pcap
+*.pcapng
+*.o
+.metadata/
