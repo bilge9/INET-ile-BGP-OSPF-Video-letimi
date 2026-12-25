@@ -1,0 +1,12 @@
+<!--
+  Senaryo 2b - OSPF link arizasi, birden cok alternatif: AS1 icinde R1_C1-R1_B1 kablosu koparilir (disconnect).
+  Arayuz kopmayi aninda gorur; OSPF kalan yollar arasindan en ucuzunu secer:
+    A1 -> B1 -> eBGP birincil cikis      10 + 1 = 11   (secilen)
+    A1 -> C1 -> B2 -> eBGP yedek cikis    1 + 10 + 1 = 12
+  (Senaryo 2a = s2_ospf_link.xml: A1-C1 kopar, A1'in kalan tek yolu A1-B1.) Karar 16, deneyler/D18.
+  Ariza ScenarioManager ile t=20 s'de uygulanir (foy Bolum 3). Kullanim: omnetpp.ini [Config Senaryolar]
+  veya: bash scripts/emulasyon_calistir.sh simulations/small_topo/senaryolar/s2b_ospf_link.xml
+-->
+<scenario>
+    <at t="20"><disconnect src-module="R1_C1" src-gate="ethg[1]"/></at>
+</scenario>

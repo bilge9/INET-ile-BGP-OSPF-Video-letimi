@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- (URETILDI: scripts/elmas_topoloji_uret.py, musteri c=4, saglayici p=6; elle degistirmeyin). R1_B1: yalniz kendi AS'si ve kendi eBGP oturumu (Karar 17). -->
+<BGPConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="BGP.xsd">
+    <AS id="65001">
+        <Router interAddr="10.1.255.6"/>  <!-- R1_B1 -->
+        <Router interAddr="10.1.255.7"/>  <!-- R1_B2 -->
+        <DenyASOUT>65003</DenyASOUT>  <!-- musteri AS transit tasimaz: AS3 gecen rotayi duyurmaz -->
+    </AS>
+    <Session id="1">  <!-- R1_B1 <-> R2_B1: AS1-AS2 (birincil saglayici) -->
+        <Router exterAddr="10.0.1.1"/>
+        <Router exterAddr="10.0.1.2"/>
+    </Session>
+</BGPConfig>

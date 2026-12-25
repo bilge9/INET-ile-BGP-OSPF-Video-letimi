@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AS 65001 OSPF ayarlari. Tum router'lar tek alanda (Area 0 = backbone).
+
+  Maliyet (interfaceOutputCost) BILEREK yazilmadi: yazilmazsa INET maliyeti
+  referenceBandwidth / link hizi formuluyle kendisi hesaplar
+  (omnetpp.ini: referenceBandwidth = 1Gbps). Eth1G -> 1, Eth100M -> 10.
+
+  lo0 = loopback arayuzu. Adresi omnetpp.ini'deki routerId ile atanir.
+  OSPF onu /32 "host rotasi" olarak duyurur; iBGP oturumlari bu adreslere kurulur.
+-->
+<OSPFASConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="OSPF.xsd">
+    <Area id="0.0.0.0"/>
+
+    <Router name="R1_A1" RFC1583Compatible="true">
+        <BroadcastInterface    ifName="eth0" areaID="0.0.0.0"/>  <!-- host LAN -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R1_B1 (100M, yedek) -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0"/>  <!-- -> R1_C1 (1G, birincil) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R1_C1" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0"/>  <!-- -> R1_A1 (1G) -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R1_B1 (1G) -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0"/>  <!-- -> R1_B2 (100M) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R1_B1" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0"/>  <!-- -> R1_A1 (100M) -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R1_C1 (1G) -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0"/>  <!-- -> R1_B2 (100M) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+        <!-- eth3 (eBGP linki) bilerek OSPF'e eklenmedi: OSPF AS'nin icinde kalir -->
+    </Router>
+    <Router name="R1_B2" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0"/>  <!-- -> R1_C1 (100M) -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R1_B1 (100M) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+        <!-- eth2 (eBGP linki) OSPF disinda -->
+    </Router>
+</OSPFASConfig>

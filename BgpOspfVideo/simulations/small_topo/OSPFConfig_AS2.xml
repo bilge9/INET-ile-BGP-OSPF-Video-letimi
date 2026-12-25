@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AS 65002 OSPF ayarlari. AS 65001'in ayna goruntusu; aciklamalar icin OSPFConfig_AS1.xml'e bakin.
+-->
+<OSPFASConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="OSPF.xsd">
+    <Area id="0.0.0.0"/>
+
+    <Router name="R2_A1" RFC1583Compatible="true">
+        <BroadcastInterface    ifName="eth0" areaID="0.0.0.0"/>  <!-- host LAN -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R2_B1 (100M, yedek) -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0"/>  <!-- -> R2_C1 (1G, birincil) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R2_C1" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0"/>  <!-- -> R2_A1 (1G) -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R2_B1 (1G) -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0"/>  <!-- -> R2_B2 (100M) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R2_B1" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0"/>  <!-- -> R2_A1 (100M) -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R2_C1 (1G) -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0"/>  <!-- -> R2_B2 (100M) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R2_B2" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0"/>  <!-- -> R2_C1 (100M) -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0"/>  <!-- -> R2_B1 (100M) -->
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>
+    </Router>
+</OSPFASConfig>

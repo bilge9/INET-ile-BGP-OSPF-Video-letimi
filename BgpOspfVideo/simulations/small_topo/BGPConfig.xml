@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BGP ayarlari.
+
+  <AS> icindeki her <Router>, o AS'nin BGP konusan router'idir. INET, ayni AS'deki
+  bu router'lar arasinda otomatik olarak iBGP oturumu kurar.
+  BGP sadece sinir router'larinda (B1, B2) calisir -> her AS'de 1 iBGP oturumu (B1 <-> B2).
+  A ve C router'lari BGP calistirmaz; dis aglari OSPF'ten (dis rota, E1) ogrenir (docs/KARARLAR.md Karar 2).
+  interAddr = iBGP icin kullanilan adres -> LOOPBACK adresleri (asla kapanmaz,
+  OSPF sayesinde hangi fiziksel yoldan olursa olsun ulasilabilir).
+
+  <Session> = eBGP oturumu (iki farkli AS'nin sinir router'lari arasinda).
+  exterAddr = dogrudan bagli eBGP linkinin uclarindaki adresler.
+  eBGP adresleri 10.0.x: loopback'lerden kucuk olmali (IPv4Config.xml'deki aciklama, Karar 3).
+-->
+<BGPConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="BGP.xsd">
+    <AS id="65001">
+        <Router interAddr="10.1.255.3"/>  <!-- R1_B1 -->
+        <Router interAddr="10.1.255.4"/>  <!-- R1_B2 -->
+    </AS>
+
+    <AS id="65002">
+        <Router interAddr="10.2.255.3"/>  <!-- R2_B1 -->
+        <Router interAddr="10.2.255.4"/>  <!-- R2_B2 -->
+    </AS>
+
+    <Session id="1">  <!-- birincil: R1_B1 <-> R2_B1 -->
+        <Router exterAddr="10.0.1.1"/>
+        <Router exterAddr="10.0.1.2"/>
+    </Session>
+
+    <Session id="2">  <!-- yedek: R1_B2 <-> R2_B2 -->
+        <Router exterAddr="10.0.2.1"/>
+        <Router exterAddr="10.0.2.2"/>
+    </Session>
+</BGPConfig>

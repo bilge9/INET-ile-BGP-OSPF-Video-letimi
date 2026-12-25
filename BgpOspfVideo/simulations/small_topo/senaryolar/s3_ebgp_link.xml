@@ -1,0 +1,9 @@
+<!--
+  Senaryo 3 - eBGP link arizasi: AS'ler arasi birincil link R1_B1-R2_B1 koparilir (disconnect).
+  Trafik yedek eBGP cikisina (R1_B2-R2_B2) gecmeli.
+  Ariza ScenarioManager ile t=20 s'de uygulanir (foy Bolum 3). Kullanim: omnetpp.ini [Config Senaryolar]
+  veya: bash scripts/emulasyon_calistir.sh simulations/small_topo/senaryolar/s3_ebgp_link.xml
+-->
+<scenario>
+    <at t="20"><disconnect src-module="R1_B1" src-gate="ethg[3]"/></at>
+</scenario>

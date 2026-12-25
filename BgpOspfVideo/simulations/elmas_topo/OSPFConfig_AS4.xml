@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- (URETILDI: scripts/elmas_topoloji_uret.py, musteri c=4, saglayici p=6; elle degistirmeyin). AS 65004, Area 0. Maliyet: 1G = 1, 100M = 10 (+ esitlik bozucu ek). eBGP arayuzleri OSPF disinda. -->
+<OSPFASConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="OSPF.xsd">
+    <Area id="0.0.0.0"/>
+    <Router name="R4_C1" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_C2 -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_C4 -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_B1 -->
+        <LoopbackInterface ifName="lo0" areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R4_C2" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_C1 -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_C3 -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_B2 -->
+        <PointToPointInterface ifName="eth3" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_A1 -->
+        <LoopbackInterface ifName="lo0" areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R4_C3" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_C2 -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_C4 -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_A1 -->
+        <LoopbackInterface ifName="lo0" areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R4_C4" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_C3 -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_C1 -->
+        <LoopbackInterface ifName="lo0" areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R4_B1" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_C1 -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0" interfaceOutputCost="11"/>  <!-- -> R4_B2 -->
+        <LoopbackInterface ifName="lo0" areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R4_B2" RFC1583Compatible="true">
+        <PointToPointInterface ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_C2 -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0" interfaceOutputCost="11"/>  <!-- -> R4_B1 -->
+        <LoopbackInterface ifName="lo0" areaID="0.0.0.0"/>
+    </Router>
+    <Router name="R4_A1" RFC1583Compatible="true">
+        <BroadcastInterface ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> dstHost -->
+        <PointToPointInterface ifName="eth1" areaID="0.0.0.0" interfaceOutputCost="1"/>  <!-- -> R4_C3 -->
+        <PointToPointInterface ifName="eth2" areaID="0.0.0.0" interfaceOutputCost="10"/>  <!-- -> R4_C2 -->
+        <LoopbackInterface ifName="lo0" areaID="0.0.0.0"/>
+    </Router>
+</OSPFASConfig>

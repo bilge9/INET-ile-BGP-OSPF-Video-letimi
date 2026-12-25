@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  R2_A1'deki NAT (adres cevirme) kurali. Sadece emulasyon modunda kullanilir ([Config Emulasyon]).
+
+  Sorun: VLC gonderici (tapa) ve VLC alici (tapb) ayni Linux bilgisayarinda. Video dogrudan
+  10.2.100.10'a gonderilseydi Linux paketi simulasyona sokmadan kendi icinde teslim ederdi.
+  Cozum: VLC "gorunen adres" 10.2.100.99'a gonderir. Linux bu adrese tapa uzerinden gider
+  (scripts/emulasyon_kur.sh). Paket simulasyonda butun yolu yurur (R1_A1 ... R2_B1 ... R2_A1).
+  R2_A1, paket iceri girer girmez (prerouting):
+    hedef 10.2.100.99 -> 10.2.100.10 (alici, tapb)
+    kaynak 10.1.100.10 -> 10.2.100.1 (R2_A1'in kendisi; Linux kendi adresinden gelen paketi
+                                     "sahte" sayip atardi)
+  NAT yolun sadece son adiminda; OSPF/BGP yolu ve arizalar etkilenmez.
+-->
+<config>
+    <entry type="prerouting"
+           packetFilter='has(Ipv4Header) &amp;&amp; Ipv4Header.destAddress.str() == "10.2.100.99"'
+           srcAddress="10.2.100.1" destAddress="10.2.100.10"/>
+</config>

@@ -1,0 +1,9 @@
+<!--
+  Senaryo 4 - OSPF dugum arizasi: R1_C1 router'i aniden coker (crash = elektrik kesilmesi, haber vermeden).
+  Komsular durumu ancak dead interval dolunca anlar (deneyler/D13).
+  Ariza ScenarioManager ile t=20 s'de uygulanir (foy Bolum 3). Kullanim: omnetpp.ini [Config Senaryolar]
+  veya: bash scripts/emulasyon_calistir.sh simulations/small_topo/senaryolar/s4_ospf_dugum.xml
+-->
+<scenario>
+    <at t="20"><crash module="R1_C1"/></at>
+</scenario>

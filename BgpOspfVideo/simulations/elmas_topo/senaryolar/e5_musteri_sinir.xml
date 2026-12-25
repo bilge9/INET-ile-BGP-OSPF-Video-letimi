@@ -1,0 +1,4 @@
+<!-- (URETILDI: scripts/elmas_topoloji_uret.py, musteri c=4, saglayici p=6; elle degistirmeyin). S5 eBGP dugum: AS1 sinir router'i R1_B1 (AS2'ye bakan) t=20 s coker. -->
+<scenario>
+    <at t="20"><crash module="R1_B1"/></at>
+</scenario>

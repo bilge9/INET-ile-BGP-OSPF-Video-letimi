@@ -1,0 +1,4 @@
+<!-- (URETILDI: scripts/elmas_topoloji_uret.py, musteri c=4, saglayici p=6; elle degistirmeyin). S3 eBGP link: AS1-AS2 eBGP linki (R1_B1-R2_B1) t=20 s kopar. -->
+<scenario>
+    <at t="20"><disconnect src-module="R1_B1" src-gate="ethg[2]"/></at>
+</scenario>

@@ -1,0 +1,4 @@
+<!-- (URETILDI: scripts/elmas_topoloji_uret.py, musteri c=4, saglayici p=6; elle degistirmeyin). Ek: AS2 cekirdeginde birincil yoldaki R2_C2 t=20 s coker (D20 iBGP bulgusu). -->
+<scenario>
+    <at t="20"><crash module="R2_C2"/></at>
+</scenario>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<buildspec version="4.0">
+    <dir makemake-options="--deep --make-so -o BgpOspfVideo -O out -KINET_4_7_0_PROJ=../inet-4.7.0 -DINET_IMPORT -I. -I$(INET_4_7_0_PROJ)/src -L$(INET_4_7_0_PROJ)/src -lINET$(D) -Xsonuclar -Xsimulations -Xscripts -Xout" path="." type="makemake"/>
+</buildspec>

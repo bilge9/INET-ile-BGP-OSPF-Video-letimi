@@ -1,0 +1,4 @@
+<!-- (URETILDI: scripts/elmas_topoloji_uret.py, musteri c=4, saglayici p=6; elle degistirmeyin). S2 OSPF link: AS2 cekirdeginde birincil yoldaki R2_C2-R2_C3 linki t=20 s kopar. -->
+<scenario>
+    <at t="20"><disconnect src-module="R2_C2" src-gate="ethg[1]"/></at>
+</scenario>

@@ -1,0 +1,6 @@
+<!--
+  Senaryo 1 - Normal operasyon: ariza yok (timer duyarlilik analizi).
+  Ariza ScenarioManager ile t=20 s'de uygulanir (foy Bolum 3). Kullanim: omnetpp.ini [Config Senaryolar]
+  veya: bash scripts/emulasyon_calistir.sh simulations/small_topo/senaryolar/s1_normal.xml
+-->
+<scenario/>

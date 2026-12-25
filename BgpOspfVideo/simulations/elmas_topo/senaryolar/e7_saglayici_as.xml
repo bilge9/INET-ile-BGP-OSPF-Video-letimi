@@ -1,0 +1,13 @@
+<!-- (URETILDI: scripts/elmas_topoloji_uret.py, musteri c=4, saglayici p=6; elle degistirmeyin). Ek: birincil saglayici AS2 tamamen coker (8 router t=20 s). -->
+<scenario>
+    <at t="20">
+        <crash module="R2_C1"/>
+        <crash module="R2_C2"/>
+        <crash module="R2_C3"/>
+        <crash module="R2_C4"/>
+        <crash module="R2_C5"/>
+        <crash module="R2_C6"/>
+        <crash module="R2_B1"/>
+        <crash module="R2_B2"/>
+    </at>
+</scenario>
